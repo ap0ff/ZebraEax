@@ -1,0 +1,52 @@
+// Copyright (c) AP0F. All rights reserved. Free for personal use.
+// Redistribution, resale, or claiming authorship of this software
+// (in source or compiled form) without credit to AP0F is prohibited.
+#pragma code_page(65001)
+#ifdef ZEBRA_HAS_BUILD_STAMP
+#include "build_stamp.h"
+#endif
+#ifndef ZEBRA_BUILD_VER
+#define ZEBRA_BUILD_VER "1.0.0"
+#endif
+#ifndef ZEBRA_BUILD_FINGERPRINT
+#define ZEBRA_BUILD_FINGERPRINT "v1.0.0 (local)"
+#endif
+#ifndef IDS_ABOUT_NOTICE
+#define IDS_ABOUT_NOTICE 101
+#endif
+
+1 ICON "..\\res\\Zebra.ico"
+1 24 "app.manifest"
+
+STRINGTABLE
+BEGIN
+  IDS_ABOUT_NOTICE "AP0F Mixer — Created by AP0F. Free for personal use.\nDo not resell, repackage, or redistribute under a different name/author."
+END
+
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          0x40004L
+FILETYPE        0x1L
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904b0"
+    {
+      VALUE "CompanyName",      "Created by AP0F"
+      VALUE "FileDescription",  "ZebraEax Audio Effects Console - Created by AP0F [" ZEBRA_BUILD_FINGERPRINT "]"
+      VALUE "FileVersion",      "1.0.0.0"
+      VALUE "InternalName",     "ZebraEax"
+      VALUE "LegalCopyright",   "Copyright (c) AP0F. All rights reserved. Created by AP0F."
+      VALUE "LegalTrademarks",  "ZebraEax - Created by AP0F"
+      VALUE "OriginalFilename", "ZebraEax.exe"
+      VALUE "ProductName",      "ZebraEax"
+      VALUE "ProductVersion",   ZEBRA_BUILD_FINGERPRINT
+      VALUE "Comments",         "Created by AP0F | Build " ZEBRA_BUILD_FINGERPRINT
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x409, 1200
+  }
+}

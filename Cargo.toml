@@ -1,0 +1,37 @@
+[package]
+name = "zebra_eax"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+description = "ZebraEax Audio Effects Console"
+
+[lib]
+name = "zebra_core"
+path = "src_rust/lib.rs"
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "ZebraEax"
+path = "src_rust/main.rs"
+
+[dependencies]
+obfstr = "=0.4.6"
+
+[features]
+default = ["anti-debug"]
+anti-debug = []
+
+[profile.release]
+opt-level = 3
+debug = false
+debug-assertions = false
+overflow-checks = false
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+incremental = false
+
+[profile.dev]
+opt-level = 1
+panic = "abort"

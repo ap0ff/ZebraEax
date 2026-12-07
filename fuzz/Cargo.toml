@@ -1,0 +1,45 @@
+[package]
+name = "zebra_eax-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.zebra_eax]
+path = ".."
+default-features = false
+
+[[bin]]
+name = "fuzz_wav"
+path = "fuzz_targets/fuzz_wav.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_font"
+path = "fuzz_targets/fuzz_font.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_config"
+path = "fuzz_targets/fuzz_config.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_discord_ipc"
+path = "fuzz_targets/fuzz_discord_ipc.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_zpk"
+path = "fuzz_targets/fuzz_zpk.rs"
+doc = false
+
+[[bin]]
+name = "fuzz_pe"
+path = "fuzz_targets/fuzz_pe.rs"
+doc = false

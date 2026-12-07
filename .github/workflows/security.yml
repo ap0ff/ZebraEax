@@ -1,0 +1,37 @@
+name: Supply Chain Security & Integrity CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  supply-chain:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify Cargo.lock is committed and exact-pinned
+        shell: pwsh
+        run: |
+          if (-not (Test-Path Cargo.lock)) { throw "Cargo.lock must be committed to version control" }
+          cargo metadata --locked --format-version 1 > $null
+
+      - name: Run cargo-audit (vulnerabilities & yanked crates)
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run cargo-deny check (advisories, licenses, bans, sources)
+        uses: EmbarkStudios/cargo-deny-action@v2
+
+      - name: Run locked unit tests (default anti-debug & --no-default-features)
+        run: |
+          cargo test --lib --locked
+          cargo test --lib --locked --no-default-features
+
+      - name: Verify locked release build
+        run: cargo build --release --locked --bin ZebraEax
