@@ -25,8 +25,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@cargo-deny
+
       - name: Run cargo-deny check (advisories, licenses, bans, sources)
-        uses: EmbarkStudios/cargo-deny-action@v2
+        run: cargo deny check
 
       - name: Run locked unit tests (default anti-debug & --no-default-features)
         run: |
